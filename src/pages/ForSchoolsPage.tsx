@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowRight, Bot, CheckCircle2, Cpu, Rocket, School, Sparkles } from 'lucide-react';
 
 interface ForSchoolsPageProps {
   initialTab?: string;
@@ -6,32 +7,29 @@ interface ForSchoolsPageProps {
 
 const setups = [
   {
-    name: 'Foundation STEM Corner',
-    suits: 'Schools starting with a multipurpose room or a smaller budget.',
-    space: '150–250 sq.ft',
-    capacity: '15–20 students',
-    equipment: 'Mobile workbench, basic sensor kits, multimeters, and safe prototyping tools.',
+    name: "Infinity Maker's Place", audience: 'CBSE, ICSE, All Boards Supported', grades: '1–12', icon: Sparkles,
+    skills: ['Robotics', 'AI', 'IoT', 'Automation', 'SpaceTech', 'NeuroTech', 'Real World Skills'],
+    deliverables: ['Books for each grade', 'NEP 2020 Aligned Curriculum', 'Industry Visits', 'Lab Design', 'Coding Platforms', 'DIY Kits'],
   },
   {
-    name: 'Dedicated Tinkering Studio',
-    suits: 'Schools planning regular, timetable-based lab sessions.',
-    space: '500–700 sq.ft',
-    capacity: '30–36 students',
-    equipment: 'Collaborative tables, 3D printers, a display wall, and a Grade 4–10 kit matrix.',
+    name: "Little Maker's Space", audience: 'Pre-primary, Play Schools', grades: '1–3', icon: Rocket,
+    skills: ['Hello World Kit', 'Logistic Explorer Kit', 'Crater Inventor Kit', 'Creator Kit', 'Master Kit'],
+    deliverables: ['Trained Teachers', 'Books', 'NEP 2022 Aligned Curriculum', 'Lab Design', 'Coding Platforms', 'Kits'],
   },
   {
-    name: 'Robotics & IoT Center',
-    suits: 'Schools ready for advanced robotics, coding, and connected-device projects.',
-    space: '800–1,000 sq.ft',
-    capacity: '40 students',
-    equipment: 'Competition arena, soldering stations with fume extraction, ESP32 and Raspberry Pi suites, and oscilloscopes.',
+    name: 'Robocraft Lab', audience: 'Primary Schools', grades: '1–8', icon: Bot,
+    skills: ['Plug and Play Kits', 'Automation', 'IoT', 'Robotics'],
+    deliverables: ['Teachers', 'NEP Aligned Curriculum', 'Kits', 'Coding Platforms', 'Lab Design', 'Books for each grade'],
   },
   {
-    name: 'Aerospace & AI Innovation Hub',
-    suits: 'Senior schools planning aerospace, computer vision, and research projects.',
-    space: '1,000–1,500 sq.ft',
-    capacity: '45+ students',
-    equipment: 'Drone testing net, NVIDIA Jetson edge modules and cameras, plus a wind-tunnel test fixture.',
+    name: 'Mechatron Lab', audience: 'Secondary Schools', grades: '1–10', icon: Cpu,
+    skills: ['Plug and Play Kits', 'Automation', 'IoT', 'Robotics'],
+    deliverables: ['Teachers', 'NEP Aligned Curriculum', 'Kits', 'Books for each grade', 'Industry Visits', 'Lab Design', 'Coding Platforms'],
+  },
+  {
+    name: 'NGO Model Lab', audience: 'NGOs, Small Orphanages', grades: 'All', icon: School,
+    skills: ['Plug and Play Kits', 'IoT House', 'Mars Rover', 'Humanoid Robot', 'Autonomous Robot', 'Spider Robot', 'AI & ML', 'Drone'],
+    deliverables: ['Teacher Training Program', 'Books for each grade', 'Coding Platforms', 'Industry Visits', 'Lab Design', 'NEP Aligned Curriculum'],
   },
 ];
 
@@ -91,33 +89,30 @@ export const ForSchoolsPage: React.FC<ForSchoolsPageProps> = ({ initialTab }) =>
         </div>
       </section>
 
-      <section id="lab-setup" className="border-b border-surface-container bg-surface-container-low py-16 sm:py-20">
+      <section id="lab-setup" className="school-solutions relative scroll-mt-20 overflow-hidden border-b border-surface-container bg-surface-container-low py-16 sm:py-20 lg:py-24">
+        <span aria-hidden="true" className="school-solution-dot-mesh absolute right-6 top-8 hidden size-16 lg:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">Choose your lab setup</h2>
-            <p className="mt-3 text-base leading-relaxed text-on-surface-variant">Start with the space and number of students you want to support. We can help you choose if you are still comparing options.</p>
+          <div className="relative mx-auto max-w-3xl text-center">
+            <p className="school-accent-outline school-accent-text inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-display text-xs font-bold uppercase tracking-widest"><School aria-hidden="true" className="size-4" /> Find your fit</p>
+            <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl">Choose your <span className="school-accent-text">lab setup.</span></h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-on-surface-variant">Explore five lab setups designed for different learning stages and institutions. We can help you choose the right fit.</p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {setups.map((setup) => (
-              <article key={setup.name} className="flex flex-col rounded-2xl border border-surface-container bg-surface-container-lowest p-6 shadow-sm">
-                <h3 className="font-display text-xl font-bold text-on-surface">{setup.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{setup.suits}</p>
-                <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-xl bg-surface-container-low p-3"><dt className="text-xs text-on-surface-variant">Space</dt><dd className="mt-1 font-bold text-on-surface">{setup.space}</dd></div>
-                  <div className="rounded-xl bg-surface-container-low p-3"><dt className="text-xs text-on-surface-variant">Students</dt><dd className="mt-1 font-bold text-on-surface">{setup.capacity}</dd></div>
-                </dl>
-                <details className="mt-5 rounded-xl border border-surface-container p-4">
-                  <summary className="cursor-pointer font-display text-sm font-bold text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">View details</summary>
-                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-on-surface-variant">
-                    <p><strong className="text-on-surface">Equipment:</strong> {setup.equipment}</p>
-                    <p><strong className="text-on-surface">Storage and support:</strong> The existing lab plan includes organised storage, a 15% spare component reserve, and QR-based inventory support. Confirm the final maintenance plan for your chosen setup.</p>
-                  </div>
-                </details>
-                <button onClick={() => chooseSetup(setup.name)} className="mt-5 self-start rounded-xl border border-surface-container-high bg-surface-container-lowest px-4 py-2.5 font-display text-sm font-bold text-on-surface transition-colors hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Choose this setup</button>
+          <div className="relative mt-12 grid gap-5 lg:grid-cols-2 lg:gap-6">
+            {setups.map((setup, index) => (
+              <article key={setup.name} className="group flex flex-col overflow-hidden rounded-3xl border border-surface-container bg-surface-container-lowest shadow-sm transition-shadow duration-200 hover:shadow-md lg:last:col-span-2 lg:last:mx-auto lg:last:w-[calc(50%-0.75rem)]">
+                <div className="flex items-start gap-4 border-b border-surface-container p-6 sm:p-8">
+                  <span className="school-accent-text flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface-container-low"><setup.icon aria-hidden="true" className="size-7" strokeWidth={1.75} /></span>
+                  <div className="min-w-0 flex-1"><p className="font-display text-xs font-bold uppercase tracking-widest text-on-surface-variant">Lab 0{index + 1}</p><h3 className="mt-1 font-display text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">{setup.name}</h3><div className="mt-3 flex flex-wrap gap-2"><span className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-semibold text-on-surface-variant">{setup.audience}</span><span className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-semibold text-secondary">Grades: {setup.grades}</span></div></div>
+                </div>
+                <div className="grid flex-1 gap-6 p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
+                  <div><h4 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface">Core skills</h4><ul className="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-on-surface-variant">{setup.skills.map((skill) => <li key={skill} className="flex gap-2"><span aria-hidden="true" className="school-accent-text">•</span>{skill}</li>)}</ul></div>
+                  <div><h4 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface">Deliverables</h4><ul className="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-on-surface-variant">{setup.deliverables.map((item) => <li key={item} className="flex items-start gap-2"><CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-secondary" />{item}</li>)}</ul></div>
+                </div>
+                <div className="border-t border-surface-container px-6 py-5 sm:px-8"><button onClick={() => chooseSetup(setup.name)} className="school-accent-bg inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-display text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Enquire about {setup.name} <ArrowRight aria-hidden="true" className="size-4" /></button></div>
               </article>
             ))}
           </div>
-          <button onClick={() => { setLabPreference('Help me choose'); scrollToProposal(); }} className="mt-8 inline-flex font-display text-sm font-bold text-secondary hover:text-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Help me choose <span aria-hidden="true" className="ml-1">→</span></button>
+          <div className="mt-8 flex flex-col items-center gap-3 text-center"><p className="text-sm text-on-surface-variant">Not sure which lab is right for your school?</p><button onClick={() => { setLabPreference('Help me choose'); scrollToProposal(); }} className="inline-flex items-center gap-2 font-display text-sm font-bold text-secondary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Help me choose <ArrowRight aria-hidden="true" className="size-4" /></button></div>
         </div>
       </section>
 
