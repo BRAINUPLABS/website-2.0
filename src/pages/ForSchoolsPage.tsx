@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Bot, CheckCircle2, Cpu, Rocket, School, Sparkles } from 'lucide-react';
+import { ArrowRight, Bot, BookOpen, CheckCheck, CheckCircle2, Code2, Cpu, FlaskConical, GraduationCap, Layers3, Lightbulb, Microscope, Radio, Rocket, School, Settings, Sparkles, Users, Workflow } from 'lucide-react';
 
 interface ForSchoolsPageProps {
   initialTab?: string;
@@ -37,6 +37,34 @@ const learningStages = [
   { title: 'Primary · Grades 1–5', description: 'Students discover simple machines, block coding, sensors, and solar circuits through guided builds.', example: 'Example project: forces and pulley systems.' },
   { title: 'Middle · Grades 6–8', description: 'Students move into microcontrollers, coding, automation, and connected sensors.', example: 'Example project: a smart irrigation system.' },
   { title: 'Senior · Grades 9–12', description: 'Students explore computer vision, drone telemetry, and longer research projects.', example: 'Example project: an object-classification model.' },
+];
+
+const schoolSolutions = [
+  { title: 'STEM & Robotics Lab Setup', description: 'End-to-end lab planning, equipment, and implementation for your school.', image: '/assets/aistudio/Image_6_f94c54b2.jpeg', alt: 'Students learning in a technology lab', icon: FlaskConical, target: 'lab-setup' },
+  { title: 'Labs on Table™', description: 'Hands-on learning that works right on everyday classroom desks.', image: '/assets/aistudio/Image_1_360de192.jpeg', alt: 'Students building a robotics project at a classroom table', icon: Layers3, target: 'lab-setup' },
+  { title: 'Curriculum & Learning Programs', description: 'Grade-wise projects that connect technology with practical learning.', image: '/assets/aistudio/Image_6_f94c54b2.jpeg', alt: 'A student exploring a coding project', icon: Code2, target: 'learning' },
+  { title: 'Teacher Training', description: 'Practical educator onboarding and continued classroom support.', image: '/assets/aistudio/Image_1_360de192.jpeg', alt: 'Students and educators working together on robotics', icon: GraduationCap, target: 'support' },
+];
+
+const learningDomains = [
+  { label: 'Artificial Intelligence', icon: Cpu }, { label: 'Robotics & Automation', icon: Workflow },
+  { label: 'Internet of Things', icon: Radio }, { label: 'Coding & Programming', icon: Code2 },
+  { label: 'Electronics', icon: Settings }, { label: 'Neuroscience', icon: Microscope }, { label: 'Aerospace & Drones', icon: Rocket },
+];
+
+const gradePathway = [
+  { grades: 'Grades 4–5', subject: 'STEM foundations and logical thinking', icon: Lightbulb },
+  { grades: 'Grades 6–7', subject: 'Electronics, sensors and robotics', icon: Settings },
+  { grades: 'Grades 8–9', subject: 'Programming, IoT and automation', icon: Code2 },
+  { grades: 'Grades 10–12', subject: 'Advanced AI, engineering and innovation', icon: Rocket },
+];
+
+const implementationSteps = [
+  { title: 'Understand', description: 'Your requirements, space and goals.', icon: Users },
+  { title: 'Design', description: 'A customized solution and proposal.', icon: Layers3 },
+  { title: 'Implement', description: 'Deliver and install the infrastructure.', icon: Settings },
+  { title: 'Train', description: 'Orient and train your teachers.', icon: GraduationCap },
+  { title: 'Support', description: 'Ongoing guidance and implementation support.', icon: CheckCheck },
 ];
 
 const sectionForTab: Record<string, string> = {
@@ -78,14 +106,34 @@ export const ForSchoolsPage: React.FC<ForSchoolsPageProps> = ({ initialTab }) =>
 
   return (
     <div className="flex w-full flex-col">
-      <section id="introduction" className="border-b border-surface-container bg-surface py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl">Bring hands-on STEM learning to your school.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-on-surface-variant">We help you set up your lab, introduce project-based learning, and train your teachers.</p>
-            <button onClick={scrollToProposal} className="mt-7 inline-flex rounded-xl bg-primary px-6 py-3.5 font-display text-sm font-bold text-on-primary shadow-md transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Request a Proposal</button>
+      <section id="introduction" className="school-solutions school-hero relative overflow-hidden border-b border-surface-container py-12 sm:py-16 lg:py-20">
+        <span aria-hidden="true" className="school-solution-dot-mesh absolute right-8 top-8 hidden size-20 lg:block" />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+          <div className="relative z-10">
+            <p className="school-accent-outline school-accent-text inline-flex items-center gap-2 rounded-full border bg-white/80 px-3 py-1.5 font-display text-xs font-bold"><School aria-hidden="true" className="size-4" /> For Schools</p>
+            <h1 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-on-surface sm:text-5xl lg:text-[3.55rem]">Transform your school into a hub of <span className="school-accent-text">innovation.</span></h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-on-surface-variant sm:text-lg">From complete STEM laboratories to classroom-based learning solutions, bring practical technology education into everyday learning.</p>
+            <div className="mt-7 flex flex-wrap gap-3"><button onClick={scrollToProposal} className="school-accent-bg inline-flex items-center gap-2 rounded-xl px-5 py-3 font-display text-sm font-bold shadow-md transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Request a School Proposal <ArrowRight aria-hidden="true" className="size-4" /></button><button onClick={() => document.getElementById('school-solutions')?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex items-center rounded-xl border border-secondary/50 px-5 py-3 font-display text-sm font-bold text-on-surface transition-colors hover:bg-surface-container-low">Explore Solutions</button></div>
+            <div className="mt-8 grid max-w-xl grid-cols-3 divide-x divide-outline-variant/70">
+              {[{ icon: School, label: <>Complete<br />School Solutions</> }, { icon: Layers3, label: <>Practical<br />Learning</> }, { icon: Users, label: <>Teacher<br />Training</> }].map(({ icon: Icon, label }, index) => <div key={index} className="flex items-center gap-2 px-3 first:pl-0"><Icon aria-hidden="true" className="school-accent-text size-7 shrink-0" strokeWidth={1.7} /><span className="font-display text-xs font-bold leading-tight text-on-surface sm:text-sm">{label}</span></div>)}
+            </div>
           </div>
-          <img src="/assets/aistudio/Image_1_360de192.jpeg" alt="Students building a robot in a school STEM lab" className="h-72 w-full rounded-2xl object-cover shadow-lg sm:h-96" />
+          <div className="relative"><div aria-hidden="true" className="school-accent-bg absolute -inset-2 rotate-1 rounded-[2rem] opacity-15" /><img src="/assets/aistudio/Image_1_360de192.jpeg" alt="Students building a robot together in a school STEM lab" className="relative h-72 w-full rounded-[1.75rem] border-4 border-white object-cover shadow-xl sm:h-[25rem] lg:h-[21rem] xl:h-[22rem]" /></div>
+        </div>
+      </section>
+
+      <section className="border-b border-surface-container bg-surface-container-low py-8 sm:py-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <img src="/assets/aistudio/Image_6_f94c54b2.jpeg" alt="A student working on a technology project in a school lab" className="h-56 w-full rounded-3xl border border-white object-cover shadow-md sm:h-60" />
+          <div><p className="school-accent-outline school-accent-text inline-flex rounded-full border bg-white/70 px-3 py-1 font-display text-xs font-bold">Our Approach</p><h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-3xl">A complete technology learning ecosystem for your institution.</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-surface-variant sm:text-base">Schools need more than equipment. We connect infrastructure, curriculum, educators and student innovation in one practical learning approach.</p>
+            <div className="mt-5 grid gap-2 sm:grid-cols-3">{[{ title: 'Infrastructure', detail: 'Modern labs and tools', icon: Settings }, { title: 'Learning', detail: 'Structured curriculum', icon: BookOpen }, { title: 'Innovation', detail: 'Real-world projects', icon: Rocket }].map(({ title, detail, icon: Icon }) => <div key={title} className="flex items-center gap-2 rounded-xl border border-surface-container bg-surface p-3 shadow-sm"><Icon aria-hidden="true" className="school-accent-text size-7 shrink-0" strokeWidth={1.8} /><span><strong className="block font-display text-xs font-bold text-on-surface">{title}</strong><small className="text-[11px] text-on-surface-variant">{detail}</small></span></div>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="school-solutions" className="school-solutions bg-surface py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6"><p className="school-accent-outline school-accent-text inline-flex rounded-full border px-3 py-1.5 font-display text-xs font-bold">Our School Solutions</p><h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">Everything your school needs to build future innovators.</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{schoolSolutions.map(({ title, description, image, alt, icon: Icon, target }) => <article key={title} className="group overflow-hidden rounded-2xl border border-surface-container bg-surface-container-lowest shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"><div className="relative"><img src={image} alt={alt} className="h-32 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" /><span className="absolute -bottom-4 left-4 flex size-10 items-center justify-center rounded-full border-4 border-white bg-white shadow-sm"><Icon aria-hidden="true" className="school-accent-text size-5" /></span></div><div className="p-4 pt-6"><h3 className="font-display text-base font-extrabold leading-tight text-on-surface">{title}</h3><p className="mt-1.5 min-h-10 text-xs leading-relaxed text-on-surface-variant">{description}</p><button onClick={() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' })} className="school-accent-text mt-2 inline-flex items-center gap-1 text-xs font-bold hover:underline">Explore Solution <ArrowRight aria-hidden="true" className="size-3.5" /></button></div></article>)}</div>
         </div>
       </section>
 
@@ -116,28 +164,18 @@ export const ForSchoolsPage: React.FC<ForSchoolsPageProps> = ({ initialTab }) =>
         </div>
       </section>
 
-      <section id="learning" className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl"><h2 className="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">What students learn</h2><p className="mt-3 text-base text-on-surface-variant">A progression from first builds to advanced projects.</p></div>
-          <div className="mt-8 divide-y divide-surface-container rounded-2xl border border-surface-container bg-surface-container-lowest">
-            {learningStages.map((stage) => <article key={stage.title} className="grid gap-3 p-5 sm:grid-cols-[13rem_1fr] sm:items-start"><h3 className="font-display text-base font-bold text-on-surface">{stage.title}</h3><div><p className="text-sm leading-relaxed text-on-surface-variant">{stage.description}</p><p className="mt-2 text-sm font-semibold text-secondary">{stage.example}</p></div></article>)}
-          </div>
-          <details className="mt-6 rounded-2xl border border-surface-container bg-surface-container-low p-5">
-            <summary className="cursor-pointer font-display text-base font-bold text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Curriculum and policy alignment</summary>
-            <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">Current materials reference NEP 2020 experiential learning, CBSE AI curriculum guidance, ICSE robotics standards, and Atal Tinkering Lab project goals. Confirm the requirements that apply to your school before finalising a plan.</p>
-          </details>
-        </div>
+      <section className="school-solutions relative overflow-hidden bg-[#21143d] py-10 text-white sm:py-12">
+        <span aria-hidden="true" className="absolute -right-10 top-0 h-full w-2/3 bg-[radial-gradient(ellipse_at_top_right,rgba(124,58,237,0.36),transparent_65%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6"><p className="inline-flex rounded-full bg-white/15 px-3 py-1 font-display text-xs font-bold">Learning Domains</p><h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Technologies shaping tomorrow.</h2><div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">{learningDomains.map(({ label, icon: Icon }) => <div key={label} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-xl border border-white/50 bg-white/5 p-3 text-center"><Icon aria-hidden="true" className="size-6" /><span className="text-[11px] font-semibold leading-tight">{label}</span></div>)}</div></div>
       </section>
 
-      <section id="support" className="border-y border-surface-container bg-surface-container-low py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl"><h2 className="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">Setup and ongoing support</h2><p className="mt-3 text-base text-on-surface-variant">A straightforward path from planning to regular classes.</p></div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <article className="rounded-2xl border border-surface-container bg-surface-container-lowest p-6"><span className="font-display text-sm font-bold text-secondary">01</span><h3 className="mt-3 font-display text-lg font-bold text-on-surface">Plan your lab</h3><p className="mt-2 text-sm leading-relaxed text-on-surface-variant">Review your space, grade levels, and learning goals. Choose a setup or ask for help comparing options.</p></article>
-            <article className="rounded-2xl border border-surface-container bg-surface-container-lowest p-6"><span className="font-display text-sm font-bold text-secondary">02</span><h3 className="mt-3 font-display text-lg font-bold text-on-surface">Install and train</h3><p className="mt-2 text-sm leading-relaxed text-on-surface-variant">Set up equipment and give teachers practical guidance for classroom sessions and hardware troubleshooting.</p></article>
-            <article className="rounded-2xl border border-surface-container bg-surface-container-lowest p-6"><span className="font-display text-sm font-bold text-secondary">03</span><h3 className="mt-3 font-display text-lg font-bold text-on-surface">Run classes with support</h3><p className="mt-2 text-sm leading-relaxed text-on-surface-variant">Use lesson resources and ask about the optional resident STEM trainer for schools that need on-campus delivery support.</p></article>
-          </div>
-        </div>
+      <section id="learning" className="border-b border-surface-container bg-gradient-to-r from-surface-container-low to-surface py-10 sm:py-12">
+        <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="school-accent-outline school-accent-text inline-flex rounded-full border px-3 py-1 font-display text-xs font-bold">Grade-wise Learning Pathway</p><h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-3xl">A progressive learning journey — Grades 4 to 12.</h2><p className="mt-2 text-sm leading-relaxed text-on-surface-variant">A structured, hands-on path that builds skills from foundational concepts to advanced innovation.</p></div><div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{gradePathway.map(({ grades, subject, icon: Icon }, index) => <article key={grades} className="relative flex min-h-32 flex-col items-center justify-center rounded-2xl border border-surface-container bg-white/75 p-4 text-center shadow-sm"><Icon aria-hidden="true" className="school-accent-text size-7" /><h3 className="mt-2 font-display text-sm font-extrabold text-secondary">{grades}</h3><p className="mt-1 text-xs leading-snug text-on-surface-variant">{subject}</p>{index < gradePathway.length - 1 && <ArrowRight aria-hidden="true" className="school-accent-text absolute -right-3 top-1/2 z-10 hidden size-5 -translate-y-1/2 xl:block" />}</article>)}</div></div>
+        <div className="mx-auto mt-7 max-w-7xl px-4 sm:px-6"><details className="rounded-xl border border-surface-container bg-surface p-4"><summary className="cursor-pointer font-display text-sm font-bold text-on-surface">Curriculum and policy alignment</summary><p className="mt-2 text-sm leading-relaxed text-on-surface-variant">Learning activities can be aligned with NEP 2020 experiential learning principles and relevant CBSE, ICSE and Atal Tinkering Lab goals. We confirm the requirements that apply to your school while planning.</p></details></div>
+      </section>
+
+      <section id="support" className="border-y border-surface-container bg-surface-container-low py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6"><div className="grid gap-2 sm:grid-cols-[0.7fr_1.3fr] sm:items-end"><div><p className="school-accent-outline school-accent-text inline-flex rounded-full border px-3 py-1 font-display text-xs font-bold">Our Process</p><h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-3xl">From your vision to a fully functional learning environment.</h2></div><p className="text-sm leading-relaxed text-on-surface-variant">A guided path from understanding your needs to supporting teachers and students after setup.</p></div><div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{implementationSteps.map(({ title, description, icon: Icon }, index) => <article key={title} className="relative flex gap-3 rounded-xl border border-surface-container bg-surface p-4"><span className="school-accent-bg flex size-8 shrink-0 items-center justify-center rounded-full font-display text-sm font-extrabold">{index + 1}</span><div><Icon aria-hidden="true" className="school-accent-text size-5" /><h3 className="mt-1 font-display text-sm font-extrabold text-on-surface">{title}</h3><p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{description}</p></div></article>)}</div><div className="mt-5 rounded-xl border border-surface-container bg-surface p-4"><h3 className="font-display text-sm font-bold text-on-surface">What students learn</h3><div className="mt-3 grid gap-3 sm:grid-cols-3">{learningStages.map((stage) => <div key={stage.title}><p className="font-display text-xs font-bold text-secondary">{stage.title}</p><p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{stage.description}</p></div>)}</div></div></div>
       </section>
 
       <section id="proposal-form" className="bg-surface py-16 sm:py-20">

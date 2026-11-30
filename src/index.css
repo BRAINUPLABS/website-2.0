@@ -167,11 +167,15 @@ html[data-theme='dark'] .home-hero {
   --school-on-accent: #ffffff;
 }
 
+.school-hero { background-color: #f1efff; }
+
 html[data-theme='dark'] .school-solutions {
   --school-accent: #fb923c;
   --school-accent-hover: #fdba74;
   --school-on-accent: #121418;
 }
+
+html[data-theme='dark'] .school-hero { background-color: #1c1630; }
 
 .school-accent-text { color: var(--school-accent); }
 .school-accent-outline { border-color: color-mix(in srgb, var(--school-accent) 55%, transparent); }
